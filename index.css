@@ -1,141 +1,234 @@
 /* 1. Reset básico */
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 
-
-
-/* border: solid black 2px; */
+    /* border: darkmagenta solid 1px; */
 }
 
-/* 2. Base da Página */
-body{
-    font-family:'Arial Narrow', Arial, sans-serif;
+/* 2. Base da página */
+body {
+    font-family: 'Arial Narrow', Arial, sans-serif;
     color: #333;
-    min-width: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     background-color: #fff;
 
 }
-/* Imagens de fundo: uma com 50% e outra com 50% */
-.fundo{
-    position: fixed;  
-    top: 0;
+
+/* Imagens de fundo: Esq e Dir */
+.fundo {
+    position: fixed;
     width: 50%;
     height: 100%;
     z-index: -1;
-    background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    
+    background-position: top;
+
 }
 
-
-.fundo-esquerda{
+.fundo-esquerda {
     left: 0;
-background-image: url('./imgs/criancas.png');
+    background-image: url("./imgs/criancas.png");
 }
 
-.fundo-direita{
+.fundo-direita {
     right: 0;
-background-image: url('./imgs/menina.png');
+    background-image: url("./imgs/menina.png");
 }
 
 /* 3. Painel central com transparência */
-main{/* main= login */
+.login {
     width: 500px;
-    max-width: 100%;
-    min-height: 100vh;
-
-    /* Flexbox */
+    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
-
-    background-color: rgba(255, 255,255,0.8);
+    background-color: rgba(255, 255, 255, 0.88);
 }
 
 /* 4. Textos e Logo */
-.login h1{
+.login h1 {
     font-size: 17.5px;
     font-weight: normal;
-    text-transform: uppercase;
+    /* text-transform: lowercase;  deixa as fontes minusculas*/
 }
-.logo{
+
+.logo {
     display: block;
     width: 320px;
     max-width: 100%;
-    margin: 4px auto 36px; 
-
-
+    margin: 4px auto 36px;
 }
 
-.login h2{
-    font-size: 17px;
+.login h2 {
+    font-size: 17.3px;
     font-weight: normal;
-    text-transform: uppercase;
-
-    /* Configurações para deixar da mesma largura da logo */
+    /* Alteração na largura */
     width: 320px;
     margin-left: auto;
     margin-right: auto;
 
-    margin-bottom: 40px; 
- }
+    margin-bottom: 40px;
+}
 
- /* 5. Formulário */
+/* 5. Formulário */
+/* input[type="text"]{...}
+input[type="password"]{...} */
+
 input[type="text"],
-input[type="password"]{
+input[type="password"] {
     display: block;
 
-    /* Alteração de largura */
+    /* Alteração: mesma largura da logo */
     width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+
+    /* text-align: center; */
     padding: 14px 12px;
     margin-bottom: 40px;
     font-size: 16px;
-    color: #333;
-
-    background-color: rgb(255,255,255);
-    border: solid #c8c8c8 1px;
-    /*border-radius: 20px para arredondar as bordas das caixas de login e senha*/
- }
+    color: #333;/* #333333 */
+    background-color: rgb(255, 255, 255);
+    border: 1px solid #c8c8c8;
+}
 
 input[type="text"]:focus,
-input[type="password"]:focus{
+input[type="password"]:focus {
     outline: none;
     border-color: #4aa3e8;
+    /* border: 1px solid #4aa3e8; */
 }
 
 button{
-    padding: 12px 22px; /* espaçamento interno entre o texto e a borda */
-    margin-bottom: 20px;
+    padding: 12px  22px;
+    /* margin: 0px 0px 20px 0px; */
+    margin-bottom: 20px; 
     font-size: 14px;
     font-weight: bold;
     font-style: italic;
-    text-transform: uppercase;
-    color: #fff;
+
     background-color: #d73220;
-    border: none; /*ou 0 (zero) ou 0px*/
-    cursor: pointer;    
+    color: #fff; /* #ffffff */
+    border: none; /* 0px */
+    cursor: pointer;
+
+    /* Altera para maius e minusc... */
+    text-transform: uppercase;
 }
 
 button:hover{
-    background-color: #636262;
+    background-color: #636262; /* gray */
 }
 
-/* 6. links */
+/* 6. Links */
 .links{
-    margin-bottom: 10px;
     font-size: 15px;
-    /* voltar aqui */
-  }
+    line-height: 1.9px;
+}
+
+p{
+    margin-bottom: 10px;
+}
 
 a{
-    color: red;
+    color: #d73220;
 }
 
+/* 7. Pop-up com vídeo */
+.popup-controle{
+    display: none;
+}
 
+.popup {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 10;
+}
+
+.popup-caixa{
+    position: relative;
+    width: 90%;
+    max-width: 640px;
+    padding: 24px;
+    text-align: center;
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.popup-caixa h2{
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.popup-caixa p{
+    margin-bottom: 16px;
+}
+
+/* Config da tag video */
+/* .popup-caixa video{
+    width: 100%;
+    padding: 20px;
+
+} */
+
+.popup-caixa iframe{
+    width: 100%;
+    border: 0;
+    height: 333px;
+}
+
+.popup-fechar{
+    position: absolute;
+    top: 6px;
+    right: 14px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Config de fechamento do Pop-up */
+.popup-controle:checked ~ .popup{
+    display: none;
+}
+
+/* 8. Responsividade */
+@media (max-width: 760px){
+    /* Esconde as imagens do BG */
+    .fundo{
+        display: none;
+    }
+
+    /* Configurações da da Caixa LOGIN */
+    .login{
+        width: 100%;
+        min-height: 100vh;
+        padding: 24px 16px;
+        background-color: #fff;
+    }
+}
+
+@media (max-width: 360px) {
+        /* Configurações da da Caixa LOGIN */
+    .login{
+        padding: 24px 30px;
+    }
+    .login h2{
+        width: 100%;
+        font-size: 14.3px;
+        margin-bottom: 24px;
+    }
+    input[type="text"],
+    input[type="password"]{
+        width: 100%;
+        margin-bottom: 24px;
+    }
+}

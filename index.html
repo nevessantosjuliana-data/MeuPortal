@@ -1,32 +1,65 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="widht= device-with, initial-scale=1.0">
-    <title>Portal Educacional Senai | Login</title>
-    <link rel="stylesheet" href="index.css"
-</head>
-<body>
-    <!-- Imagens de fundo: 50% esquerda e 50% direira-->
-     <div class="fundo fundo-esquerda"></div>
-     <div class="fundo fundo-direita"></div>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Educacional SENAI | Login</title>
 
-     <!-- Painel central de login (inputs/campos) -->
-      <main class="login">
-        <h1>Bem Vindo ao</h1>
-        <img class="logo" src="./imgs/logo-portal-senai-1.png" alt="Logo do Portal Educacional Senai">
-        <h2>Faça seu login e conheça as novidades</h2>
-        
-        <form action="">
-          <input type="text" placeholder="___.___.___-__">
-          <input type="password" placeholder="•••••••••">
-          <button type="submit">Entrar</button>
+    <link rel="stylesheet" href="index.css">
+    <link rel="shortcut icon" href="icon-senai.ico" type="image/x-icon">
+
+</head>
+
+<body>
+    <!-- Imagens de Fundo: 50% esquerda e 50% direira -->
+    <div class="fundo fundo-esquerda"></div>
+    <div class="fundo fundo-direita"></div>
+
+    <!-- Controle do Pop-up -->
+    <input type="checkbox" id="popup-fechado" class="popup-controle">
+
+    <!-- Construção do Pop-up -->
+    <div class="popup">
+        <div class="popup-caixa">
+            <label for="popup-fechado" class="popup-fechar" title="Fechar">&times;</label>
+            <h2>Conheça o Portal</h2>
+            <p>Assista ao vídeo antes de fazer o seu login.</p>
+            <!-- // Exemplo do Player de Vídeo em HTML5 -->
+            <!-- video substituido por iframe devido a restrição de tamanho do arquivo mp4-->
+            <!-- <video controls autoplay muetd >
+                <source src="./videos/video-senaiplay.mp4" type="video/mp4">
+            </video> -->
+            <!-- Vídeo usando iframe com link do vídeo do Youtube -->
+            <iframe 
+                src="https://www.youtube.com/embed/pbnaDhTSepA?autoplay=1&mute=1&rel=0"
+                title="Vídeo de apresentação" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Conteúdo central -->
+    <main class="login">
+        <h1>BEM-VINDO AO</h1>
+        <img class="logo" src="./imgs/logo-portal-senai-2.jpg" alt="Portal Educacional SESI SENAI">
+        <h2>FAÇA SEU LOGIN E CONHEÇA AS NOVIDADES</h2>
+
+        <form> <!-- action="", ação de um evento no formulário (API, JS...) -->
+            <input type="text" placeholder="__.__.__-__"> <!-- add atributo form e HTML Semântico-->
+            <input type="password" placeholder="• • • • • • • • •"> <!-- &bull; gera um ponto na tela  -->
+            <button type="submit">Entrar</button>
         </form>
 
-        <p class="links">Não tenho acesso.  <a href="#">O que fazer?</a></p>
+        <p class="links">
+            Não tenho acesso.
+            <a href="#">O que fazer?</a>
+        </p>
         <a href="#">Esqueci minha senha</a>
-        
-      </main>
+    </main>
 
 </body>
+
 </html>
+
